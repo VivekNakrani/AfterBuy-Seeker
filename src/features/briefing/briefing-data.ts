@@ -153,11 +153,10 @@ const base = (process.env.EXPO_PUBLIC_AFTERBUY_API_URL || 'https://afterbuy-seek
 
 async function requestBriefing(mint: string, signal: AbortSignal, range?: Range): Promise<Briefing> {
   const params = new URLSearchParams({ mint })
-  const replayEnd = process.env.EXPO_PUBLIC_AFTERBUY_REPLAY_END
   if (range) {
     params.set('start', new Date(range.start).toISOString())
     params.set('end', new Date(range.end).toISOString())
-  } else if (replayEnd) params.set('end', replayEnd)
+  }
   const response = await fetch(base + '/api/briefing?' + params, {
     signal,
   }).catch((error: unknown) => {
