@@ -39,8 +39,7 @@ import { clock, day, zone } from './range'
 import { Coin, Fade, Loading, Mark, Rise, Spark, Sunshine, TapIcon, Sky } from './morning'
 import { navy, dark, light, apricot, tone, useColors, type Palette, fonts } from './theme'
 
-const archive = require('./replay.json') as Briefing[]
-type Screen = 'replay' | 'welcome' | 'connect' | 'pick' | 'Home' | 'Search' | 'Profile'
+type Screen = 'welcome' | 'connect' | 'pick' | 'Home' | 'Search' | 'Profile'
 function Button({ label, run, disabled = false }: { label: string; run: () => void; disabled?: boolean }) {
   const s = useStyles()
   return (
@@ -58,7 +57,7 @@ function Button({ label, run, disabled = false }: { label: string; run: () => vo
     </Pressable>
   )
 }
-function Welcome({ next, preview }: { next: () => void; preview: () => void }) {
+function Welcome({ next }: { next: () => void }) {
   const s = useStyles()
   const c = useColors()
   return (
@@ -87,9 +86,6 @@ function Welcome({ next, preview }: { next: () => void; preview: () => void }) {
               Catch up on price moves, big holders and liquidity across your tokens in one morning briefing.
             </Text>
             <Button label="Get started now" run={next} />
-            <Pressable accessibilityRole="button" onPress={preview} style={s.pad}>
-              <Text style={[s.label, { textAlign: 'center' }]}>Explore a sample briefing</Text>
-            </Pressable>
           </Rise>
         </View>
       </ScrollView>
@@ -369,7 +365,6 @@ function Digest({ tokens, open }: { tokens: Briefing[]; open: Open }) {
     <>
       <View style={s.between}>
         <Text style={s.small}>
-          {report.replay ? 'Replay  ' : ''}
           {clock(report.window.start)} – {clock(report.window.end)} {zone(Date.parse(report.window.end))}
         </Text>
         <Text style={s.small}>
@@ -492,12 +487,10 @@ export function BriefingScreen() {
   const [extra, setExtra] = useState(rememberedTokens)
   const [screen, setScreen] = useState<Screen>(() => (storage.getBoolean('morning-ready') ? 'Home' : 'welcome'))
   const [detail, setDetail] = useState<{ data: Briefing; section: EvidenceSection; volume: boolean } | null>(null)
-  const [dismissed, setDismissed] = useState<string[]>([])
   const [walletHidden, hideWalletError] = useState(false)
   const [busy, setBusy] = useState(false)
-  const [showFailures, setShowFailures] = useState(false)
   const [previous, setPrevious] = useState<Screen>('Home')
-  const started = screen !== 'replay' && screen !== 'pick' && screen !== 'welcome' && screen !== 'connect'
+  const started = screen !== 'pick' && screen !== 'welcome' && screen !== 'connect'
   const wallet = useQuery({
     queryKey: ['balances', owner],
     enabled: !!owner && started,
@@ -516,12 +509,9 @@ export function BriefingScreen() {
       queryFn: ({ signal }: { signal: AbortSignal }) => fetchBriefing(mint, signal),
     })),
   })
-  const tokens = queries.flatMap((q) => (q.data ? [q.data] : []))
+  const tokens = queries.flatMap((q) => (q.data && !q.isError ? [q.data] : []))
   const reports = new Map(tokens.map((b) => [b.token.mint, b]))
   const known = new Map([...popular, ...extra, ...tokens.map((b) => b.token)].map((t) => [t.mint, t]))
-  const failed = queries.flatMap((q, i) =>
-    q.isError && !dismissed.includes(mints[i]) ? [{ mint: mints[i], message: q.error.message }] : [],
-  )
   const loading = queries.some((q) => q.isFetching) || wallet.isFetching
   const valued = tokens.flatMap((b) => {
     const amount = balances?.get(b.token.mint)
@@ -530,7 +520,6 @@ export function BriefingScreen() {
   })
   const total = valued.reduce((sum, value) => sum + value, 0)
   function refresh() {
-    setDismissed([])
     hideWalletError(false)
     if (owner) void wallet.refetch()
     for (const q of queries) void q.refetch()
@@ -550,9 +539,6 @@ export function BriefingScreen() {
   }
   function back() {
     switch (screen) {
-      case 'replay':
-        go(storage.getBoolean('morning-ready') ? 'Home' : 'welcome')
-        return true
       case 'Profile':
         go(previous)
         return true
@@ -615,33 +601,7 @@ export function BriefingScreen() {
   const open: Open = (data, section = 'Market', volume = false) => setDetail({ data, section, volume })
   const profile = screen === 'Profile'
   const main = screen === 'Home' || screen === 'Search'
-  if (screen === 'welcome') return <Welcome next={() => go('connect')} preview={() => go('replay')} />
-  if (screen === 'replay')
-    return (
-      <SafeAreaView style={s.page}>
-        <Sky />
-        <View style={[s.row, { paddingHorizontal: 16 }]}>
-          <TapIcon icon="arrow-back" label="Exit replay" onPress={back} />
-          <Text style={s.label}>Historical replay</Text>
-        </View>
-        <ScrollView contentContainerStyle={[s.content, { paddingTop: 10, paddingBottom: 40 }]}>
-          <Text style={s.title}>While you were away</Text>
-          <Text style={[s.body, { marginBottom: 12 }]}>
-            Dec 14, 2026 · Archived CoinGecko data. Tap a token to see the evidence.
-          </Text>
-          <Digest tokens={archive} open={open} />
-        </ScrollView>
-        {detail && (
-          <Details
-            data={detail.data}
-            initialSection={detail.section}
-            initialVolume={detail.volume}
-            archived
-            close={() => setDetail(null)}
-          />
-        )}
-      </SafeAreaView>
-    )
+  if (screen === 'welcome') return <Welcome next={() => go('connect')} />
   const walletPrompt = (
     <Rise>
       <View style={{ marginHorizontal: -20 }}>
@@ -740,7 +700,7 @@ export function BriefingScreen() {
                 <WalletCard
                   owner={owner}
                   sol={wallet.data?.sol}
-                  count={balances?.size}
+                  count={tokens.filter((b) => balances?.has(b.token.mint)).length}
                   priced={valued.length}
                   total={total}
                 />
@@ -751,6 +711,7 @@ export function BriefingScreen() {
                 {balances?.size === 0 && <Text style={s.body}>No positive balances found.</Text>}
                 {Array.from(balances ?? []).map(([mint, amount]) => {
                   const data = reports.get(mint)
+                  if (!data) return null
                   const info = known.get(mint)
                   return (
                     <View key={mint} style={s.item}>
@@ -810,52 +771,10 @@ export function BriefingScreen() {
                   <Button label="Choose tokens" run={() => go('Search')} />
                 </View>
               )}
-              {!!failed.length && (
-                <View style={s.panel}>
-                  <Pressable style={s.between} onPress={() => setShowFailures(!showFailures)}>
-                    <Text style={s.body}>
-                      {failed.length} {failed.length === 1 ? 'token' : 'tokens'} couldn’t refresh
-                    </Text>
-                    <Ionicons name={showFailures ? 'chevron-up' : 'chevron-down'} size={18} color={c.ink} />
-                  </Pressable>
-                  {showFailures &&
-                    failed.map((f) => (
-                      <View key={f.mint} style={s.between}>
-                        <Text style={[s.small, s.fill]}>
-                          {known.get(f.mint)?.symbol ?? short(f.mint)} {f.message}
-                        </Text>
-                        <TapIcon
-                          icon="close"
-                          label={'Dismiss ' + short(f.mint)}
-                          onPress={() => setDismissed((rows) => [...rows, f.mint])}
-                        />
-                      </View>
-                    ))}
-                  <View style={s.between}>
-                    <Pressable
-                      style={s.pad}
-                      onPress={() => {
-                        for (const q of queries) if (q.isError) void q.refetch()
-                      }}
-                    >
-                      <Text style={s.label}>Retry</Text>
-                    </Pressable>
-                    <Pressable
-                      style={s.pad}
-                      onPress={() => setDismissed((list) => [...list, ...failed.map((f) => f.mint)])}
-                    >
-                      <Text style={s.label}>Dismiss</Text>
-                    </Pressable>
-                  </View>
-                </View>
-              )}
-              {!!mints.length && !tokens.length && !loading && !failed.length && (
+              {!!mints.length && !tokens.length && !loading && (
                 <Button label="Choose tokens" run={() => go('Search')} />
               )}
               <Digest tokens={tokens} open={open} />
-              <Pressable accessibilityRole="button" style={s.pad} onPress={() => go('replay')}>
-                <Text style={[s.label, { textAlign: 'center' }]}>Explore a sample briefing</Text>
-              </Pressable>
             </>
           )}
         </ScrollView>
