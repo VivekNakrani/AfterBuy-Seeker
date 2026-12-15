@@ -17,7 +17,7 @@ The Node server discovers pools through CoinGecko, selects the first matching tr
 
 Swap thresholds vary by pool volume. Sell share is sold USD divided by combined bought and sold USD among qualifying swaps. Incomplete pagination can prevent a comparison. Missing data is distinct from a measured zero.
 
-Hourly monitoring continues for roughly 24 hours after the last live request while the backend runs. Holder comparisons require distinct provider update times inside the selected window. A fresh installation cannot reconstruct snapshots it never collected. The offline replay reads bundled records and never requests alternative ranges.
+Hourly monitoring continues for roughly 24 hours after the last live request while the backend runs. Holder comparisons require distinct provider update times inside the selected window. A fresh installation cannot reconstruct snapshots it never collected. Unavailable token reports are omitted from the interface.
 
 ## Privacy and maintenance
 
