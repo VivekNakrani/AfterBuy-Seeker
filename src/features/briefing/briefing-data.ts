@@ -159,7 +159,7 @@ async function requestBriefing(mint: string, signal: AbortSignal, range?: Range)
     signal,
   }).catch((error: unknown) => {
     if (signal.aborted) throw error
-    throw new Error('Can’t reach the Afterbuy backend. Check its URL and connection.')
+    throw new Error('Can’t reach the Afterbuy market server. Check your connection to ' + base + '.')
   })
   const body = (await response.json()) as Briefing & { error?: string }
   if (!response.ok) throw new Error(body.error ?? 'Briefing unavailable.')

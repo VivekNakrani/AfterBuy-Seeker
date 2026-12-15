@@ -536,7 +536,9 @@ export function BriefingScreen() {
   const walletError =
     owner && wallet.isError && !walletHidden ? (
       <View style={s.panel}>
-        <Text style={s.body}>Couldn’t load wallet balances.</Text>
+        <Text style={s.body}>
+          Couldn’t load wallet balances from Solana RPC. Check your internet connection and retry.
+        </Text>
         <View style={s.between}>
           <Pressable onPress={() => void wallet.refetch()} style={s.pad}>
             <Text style={s.label}>Retry</Text>

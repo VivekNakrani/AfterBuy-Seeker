@@ -5,6 +5,8 @@ import { searchTokens } from './tokens.mjs'
 import { monitor } from './observations.mjs'
 import { createServer } from 'node:http'
 import { pathToFileURL } from 'node:url'
+import { mkdirSync } from 'node:fs'
+import { resolve, join } from 'node:path'
 import { findHighlights, finite, readSellPressure, transactionUrl } from './signals.mjs'
 
 const hour = 3600
@@ -139,7 +141,7 @@ async function scanLiquidity({ request, pools, included, start, end, demo }) {
   return { status, events, poolsChecked, minimumUsd: 500 }
 }
 
-export function createBriefingService({ request, demo = false, now = Date.now, observe }) {
+export function createBriefingService({ request, demo = false, now = Date.now, observe, maxRangeDays = Infinity }) {
   const read = sharedCache({ now })
 
   async function loadBriefing(mint, start, end, replay) {
@@ -224,6 +226,8 @@ export function createBriefingService({ request, demo = false, now = Date.now, o
     ) {
       throw new RequestError(400, 'Choose a start before the end, using whole minutes.')
     }
+    if (end - start > maxRangeDays * 86400)
+      throw new RequestError(400, 'Choose a time range of at most ' + maxRangeDays + ' days.')
     const replay = replayEnd !== null
     const key = [mint, start, end, replay].join(':')
     return read(key, 5 * 60_000, () => loadBriefing(mint, start, end, replay))
@@ -270,14 +274,55 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     process.exitCode = 1
   } else {
     const demo = process.env.COINGECKO_PLAN === 'demo'
-    const directory = fileURLToPath(
-      new URL('../node_modules/.cache/afterbuy/' + (demo ? 'demo' : 'pro') + '/', import.meta.url),
+    const dataDir = process.env.AFTERBUY_DATA_DIR?.trim()
+    const directory = dataDir
+      ? join(resolve(dataDir), 'cache', demo ? 'demo' : 'pro')
+      : fileURLToPath(new URL('../node_modules/.cache/afterbuy/' + (demo ? 'demo' : 'pro') + '/', import.meta.url))
+    if (dataDir) mkdirSync(resolve(dataDir), { recursive: true })
+    const upstream = createCoinGeckoClient({ apiKey, demo })
+    let budgetDay = 0,
+      calls = 0,
+      active = 0
+    const limit = Number(process.env.AFTERBUY_DAILY_CALL_LIMIT || 2500)
+    const request = cachePublicRequests(
+      async (path, params) => {
+        const day = Math.floor(Date.now() / 86400000)
+        if (day !== budgetDay) {
+          budgetDay = day
+          calls = 0
+        }
+        if (calls >= limit || active >= 12)
+          throw new RequestError(429, 'Backend quota or concurrency limit reached. Try again later.')
+        calls++
+        active++
+        try {
+          return await upstream(path, params)
+        } finally {
+          active--
+        }
+      },
+      { directory },
     )
-    const request = cachePublicRequests(createCoinGeckoClient({ apiKey, demo }), { directory })
     const host = process.env.HOST ?? '127.0.0.1'
     const port = Number(process.env.PORT ?? 8787)
-    const observe = monitor(request, demo, new URL('./observations.json', import.meta.url))
-    createServer(createHandler(createBriefingService({ request, demo, observe }), request)).listen(port, host, () => {
+    const observe = monitor(
+      request,
+      demo,
+      dataDir
+        ? pathToFileURL(join(resolve(dataDir), 'observations.json'))
+        : new URL('./observations.json', import.meta.url),
+    )
+    createServer(
+      createHandler(
+        createBriefingService({
+          request,
+          demo,
+          observe,
+          maxRangeDays: Number(process.env.AFTERBUY_MAX_RANGE_DAYS || 31),
+        }),
+        request,
+      ),
+    ).listen(port, host, () => {
       console.log('Afterbuy listening on ' + host + ':' + port)
     })
   }

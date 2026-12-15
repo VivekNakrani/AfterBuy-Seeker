@@ -100,6 +100,10 @@ export function monitor(request, demo, file) {
   setInterval(() => tick().catch(() => console.warn('Snapshot collection delayed')), hour).unref()
   return async (mint, row, { start, end, replay }) => {
     if (replay) return compare(records.get(mint)?.samples ?? [], end, start)
+    if (!records.has(mint) && records.size >= 24) {
+      const oldest = [...records].sort((a, b) => a[1].active - b[1].active)[0]?.[0]
+      if (oldest) records.delete(oldest)
+    }
     const record = records.get(mint) ?? { samples: [] }
     record.active = Date.now()
     records.set(mint, record)
