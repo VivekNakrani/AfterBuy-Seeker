@@ -67,9 +67,8 @@ for (const k of ['Defs', 'Circle', 'LinearGradient', 'Path', 'Rect', 'Stop', 'Ra
 const memo = new Map()
 const mockStorage = { getBoolean: () => false, getString: (k) => memo.get(k), set: (k, v) => memo.set(k, v) }
 let data
-const archive = local('./src/features/briefing/replay.json')
+const archive = local('./tests/fixtures/briefings.json')
 const libs = {
-  './replay.json': archive,
   'react-native': rn,
   'react-native-safe-area-context': rn,
   'react-native-svg': svg,
@@ -147,7 +146,6 @@ data = {
 }
 for (mode of ['light', 'dark']) {
   for (const [key, expected] of Object.entries({
-    replay: 'Historical replay',
     welcome: 'Get started now',
     connect: 'Skip and choose tokens',
     pick: 'See my briefing',
@@ -159,26 +157,17 @@ for (mode of ['light', 'dark']) {
     address = page === 'Profile' ? api.SOL : undefined
     const screen = render(React.createElement(libs['./briefing-screen'].BriefingScreen))
     assert.ok(screen.includes(expected), page)
-    if (page === 'replay') {
-      for (const b of archive) assert.ok(screen.includes(b.token.symbol))
-      assert.ok(screen.includes('CoinGecko'))
-      assert.ok(screen.includes('Price blind spots'))
-      assert.ok(screen.includes('See all 3 blind spots'))
-      buttons.get('Share evidence for $WIF')()
-      assert.match(shared, /45.0 pp/)
-      assert.match(shared, /Historical replay/)
-      assert.match(shared, /CoinGecko/)
-    }
+    assert.ok(!screen.includes('Explore a sample briefing'))
     if (page === 'Home') {
-      assert.ok(screen.includes('Dismiss'))
+      assert.ok(!screen.includes('couldn’t refresh') && !screen.includes('Retry') && !screen.includes('Dismiss'))
       assert.ok(screen.includes('Price blind spots'))
     }
   }
   for (section of ['Market', 'Liquidity', 'Swaps', 'Holders']) {
     const screen = render(React.createElement(libs['./details'].Details, { data }))
     for (const row of archive) {
-      const preview = render(React.createElement(libs['./details'].Details, { data: row, archived: true }))
-      assert.ok(preview.includes('Historical replay') && !preview.includes('Custom'))
+      const preview = render(React.createElement(libs['./details'].Details, { data: row }))
+      assert.ok(!preview.includes('Historical replay') && preview.includes('Custom'))
       assert.ok(!/NaN|undefined|Infinity/.test(preview))
     }
     assert.ok(screen.includes('Custom') && screen.includes('CoinGecko'))
@@ -216,5 +205,5 @@ assert.equal(
 process.env.TZ = 'Europe/Berlin'
 assert.ok(Number.isNaN(time.localTime({ year: 2026, month: 2, day: 29, hour: '02', minute: '30', original: 0 })))
 console.log(
-  'Simulated light/dark render, seven screens and six archived reports, calendar, all evidence tabs, clipboard, pool link, time zones and DST checks passed',
+  'Simulated light/dark render, six screens and six test fixtures, calendar, all evidence tabs, clipboard, pool link, time zones and DST checks passed',
 )
