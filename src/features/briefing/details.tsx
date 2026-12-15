@@ -229,13 +229,11 @@ const presets = [
 export function Details({
   data,
   close,
-  archived = false,
   initialSection = 'Market',
   initialVolume = false,
 }: {
   data: Briefing
   close: () => void
-  archived?: boolean
   initialSection?: EvidenceSection
   initialVolume?: boolean
 }) {
@@ -297,9 +295,6 @@ export function Details({
           <TapIcon icon="open-outline" label="Open pool on GeckoTerminal" onPress={openPool} />
         </View>
         <View style={{ paddingHorizontal: 18, paddingTop: 14, gap: 12 }}>
-          {archived ? (
-            <Text style={s.choice}>Historical replay · CoinGecko · 8 hours</Text>
-          ) : (
             <View style={s.row}>
               {presets.map((p) => (
                 <Pressable
@@ -320,11 +315,9 @@ export function Details({
                 <Text style={[s.choice, hours === null && { color: c.accent }]}>Custom</Text>
               </Pressable>
             </View>
-          )}
           <Pressable
-            disabled={archived}
-            accessibilityRole={archived ? 'text' : 'button'}
-            accessibilityLabel={archived ? undefined : 'Edit dates and times'}
+            accessibilityRole="button"
+            accessibilityLabel="Edit dates and times"
             style={s.dates}
             onPress={() => setEditing(true)}
           >
@@ -334,7 +327,7 @@ export function Details({
               </Text>
               <Text style={s.sub}>{zone(range.end)}</Text>
             </View>
-            {!archived && <TapIcon icon="calendar-outline" label="Edit time range" onPress={() => setEditing(true)} />}
+            <TapIcon icon="calendar-outline" label="Edit time range" onPress={() => setEditing(true)} />
           </Pressable>
         </View>
         <View style={s.flex} {...pan.panHandlers}>
@@ -360,12 +353,7 @@ export function Details({
               <Rise>
                 <Evidence data={report} section={section} initialVolume={initialVolume} />
               </Rise>
-            ) : query.isError ? (
-              <Pressable accessibilityRole="button" style={s.box} onPress={() => void query.refetch()}>
-                <Text style={s.body}>{query.error.message}</Text>
-                <Text style={s.link}>Try again</Text>
-              </Pressable>
-            ) : (
+            ) : query.isError ? null : (
               <Loading />
             )}
             <View style={{ alignItems: 'center', paddingVertical: 12 }}>
