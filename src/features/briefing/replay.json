@@ -1,0 +1,577 @@
+[
+  {
+    "token": {
+      "mint": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+      "symbol": "$WIF",
+      "name": "dogwifhat"
+    },
+    "pool": {
+      "address": "EP2ib6dYdEeqD8MfE2ezHCxX3kP3K2eLKkirfPm5eyMx",
+      "name": "$WIF / SOL",
+      "dex": "Raydium",
+      "url": "https://www.geckoterminal.com/solana/pools/EP2ib6dYdEeqD8MfE2ezHCxX3kP3K2eLKkirfPm5eyMx"
+    },
+    "window": {
+      "previousStart": "2026-12-13T22:00:00.000Z",
+      "start": "2026-12-14T06:00:00.000Z",
+      "end": "2026-12-14T14:00:00.000Z"
+    },
+    "observations": null,
+    "replay": true,
+    "market": {
+      "times": [
+        1797228000000,
+        1797231600000,
+        1797235200000,
+        1797238800000,
+        1797242400000,
+        1797246000000,
+        1797249600000,
+        1797253200000,
+        1797256800000
+      ],
+      "prices": [
+        0.11516979879013041,
+        0.11578624711602656,
+        0.1146481938786631,
+        0.11411381043166526,
+        0.11391596967712334,
+        0.11255708861187373,
+        0.1124072663661277,
+        0.11234816917985238,
+        0.11391599114923973
+      ],
+      "hourly": [
+        6389.858103048124,
+        4964.413814946373,
+        3990.8018294151525,
+        3776.332749332263,
+        5666.8426124319285,
+        2048.5031422171646,
+        3768.5598070924216,
+        8480.541832603401
+      ],
+      "previousVolumeUsd": 34922.787500917635,
+      "volumeUsd": 39085.85389108682,
+      "volumeChangePercent": 11.920773477947023,
+      "startPriceUsd": 0.11516979879013041,
+      "endPriceUsd": 0.11391599114923973,
+      "priceChangePercent": -1.0886600949745917,
+      "previousHoursCovered": 8,
+      "hoursCovered": 8
+    },
+    "liquidity": {
+      "status": "unsupported",
+      "events": [],
+      "poolsChecked": [],
+      "minimumUsd": 500
+    },
+    "sellPressure": {
+      "status": "available",
+      "minimumUsd": 100,
+      "previous": {
+        "count": 93,
+        "buyUsd": 14714.312506089707,
+        "sellUsd": 3833.6736626701363
+      },
+      "current": {
+        "count": 85,
+        "buyUsd": 7895.357736031649,
+        "sellUsd": 15078.20347416284
+      },
+      "largestSell": {
+        "amountUsd": 738.745148519042,
+        "timestamp": "2026-12-14T10:16:17Z",
+        "transactionUrl": "https://solscan.io/tx/38d999RuHVHwxgZ7aFyN6Q8Qtwqu1cG3vas18sCrvdxaVtkMohjDEnbo3YuKDN6npMzyYxig9c4X8sV3fL7m5GvJ"
+      }
+    },
+    "highlights": [
+      {
+        "kind": "sellPressure",
+        "priority": 3,
+        "previousShare": 20.668948250172562,
+        "currentShare": 65.63285219999722
+      }
+    ]
+  },
+  {
+    "token": {
+      "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+      "symbol": "JUP",
+      "name": "Jupiter"
+    },
+    "pool": {
+      "address": "C8Gr6AUuq9hEdSYJzoEpNcdjpojPZwqG5MtQbeouNNwg",
+      "name": "JUP / SOL",
+      "dex": "Meteora",
+      "url": "https://www.geckoterminal.com/solana/pools/C8Gr6AUuq9hEdSYJzoEpNcdjpojPZwqG5MtQbeouNNwg"
+    },
+    "window": {
+      "previousStart": "2026-12-13T22:00:00.000Z",
+      "start": "2026-12-14T06:00:00.000Z",
+      "end": "2026-12-14T14:00:00.000Z"
+    },
+    "observations": null,
+    "replay": true,
+    "market": {
+      "times": [
+        1797228000000,
+        1797231600000,
+        1797235200000,
+        1797238800000,
+        1797242400000,
+        1797246000000,
+        1797249600000,
+        1797253200000,
+        1797256800000
+      ],
+      "prices": [
+        0.2016828880579026,
+        0.2016828880579026,
+        0.20205589928075443,
+        0.20026584967991085,
+        0.2015237709151229,
+        0.20156164587194422,
+        0.19911231594944798,
+        0.19911231594944798,
+        0.20002245313032063
+      ],
+      "hourly": [
+        0,
+        39.92508417877855,
+        39847.38826373862,
+        19625.024651760545,
+        20046.768957144872,
+        19650.603172822986,
+        0,
+        42631.898784827245
+      ],
+      "previousVolumeUsd": 109720.96585237839,
+      "volumeUsd": 141841.60891447304,
+      "volumeChangePercent": 29.274845342968135,
+      "startPriceUsd": 0.2016828880579026,
+      "endPriceUsd": 0.20002245313032063,
+      "priceChangePercent": -0.8232899397519811,
+      "previousHoursCovered": 8,
+      "hoursCovered": 8
+    },
+    "liquidity": {
+      "status": "unsupported",
+      "events": [],
+      "poolsChecked": [],
+      "minimumUsd": 500
+    },
+    "sellPressure": {
+      "status": "available",
+      "minimumUsd": 350,
+      "previous": {
+        "count": 78,
+        "buyUsd": 35157.76234459723,
+        "sellUsd": 59382.58267908474
+      },
+      "current": {
+        "count": 85,
+        "buyUsd": 48565.40470405841,
+        "sellUsd": 78688.38262514191
+      },
+      "largestSell": {
+        "amountUsd": 3733.8442104441065,
+        "timestamp": "2026-12-14T08:30:05Z",
+        "transactionUrl": "https://solscan.io/tx/3ADu6j2mL9LHjjeZZHdFMEbHab3bEnFbboRp4KohPZKwtX5Z5pPsMAiFqqJX36MTLYyrTJnCa5kkyXAF3pQfTx8i"
+      }
+    },
+    "highlights": []
+  },
+  {
+    "token": {
+      "mint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+      "symbol": "RAY",
+      "name": "Raydium"
+    },
+    "pool": {
+      "address": "6UmmUiYoBjSrhakAobJw8BvkmJtDVxaeBtbt7rxWo1mg",
+      "name": "RAY / USDC",
+      "dex": "Raydium",
+      "url": "https://www.geckoterminal.com/solana/pools/6UmmUiYoBjSrhakAobJw8BvkmJtDVxaeBtbt7rxWo1mg"
+    },
+    "window": {
+      "previousStart": "2026-12-13T22:00:00.000Z",
+      "start": "2026-12-14T06:00:00.000Z",
+      "end": "2026-12-14T14:00:00.000Z"
+    },
+    "observations": null,
+    "replay": true,
+    "market": {
+      "times": [
+        1797228000000,
+        1797231600000,
+        1797235200000,
+        1797238800000,
+        1797242400000,
+        1797246000000,
+        1797249600000,
+        1797253200000,
+        1797256800000
+      ],
+      "prices": [
+        1.116353471309568,
+        1.1247426601107495,
+        1.112260627398095,
+        1.1065636801271037,
+        1.1087240328832164,
+        1.104436521911186,
+        1.0985943243247038,
+        1.096108219492946,
+        1.1065642102448623
+      ],
+      "hourly": [
+        4037.807040829192,
+        19691.35896051178,
+        11661.146015753178,
+        5791.830327711379,
+        4794.431096755445,
+        14333.652724267458,
+        6868.992037082129,
+        12452.268160111234
+      ],
+      "previousVolumeUsd": 116428.78551801498,
+      "volumeUsd": 79631.4863630218,
+      "volumeChangePercent": -31.60498410360859,
+      "startPriceUsd": 1.116353471309568,
+      "endPriceUsd": 1.1065642102448623,
+      "priceChangePercent": -0.8768961907040129,
+      "previousHoursCovered": 8,
+      "hoursCovered": 8
+    },
+    "liquidity": {
+      "status": "unsupported",
+      "events": [],
+      "poolsChecked": [],
+      "minimumUsd": 500
+    },
+    "sellPressure": {
+      "status": "available",
+      "minimumUsd": 250,
+      "previous": {
+        "count": 111,
+        "buyUsd": 31404.60089939388,
+        "sellUsd": 28241.524297674467
+      },
+      "current": {
+        "count": 67,
+        "buyUsd": 11939.11529410265,
+        "sellUsd": 30139.104197831504
+      },
+      "largestSell": {
+        "amountUsd": 7460.246074516,
+        "timestamp": "2026-12-14T07:28:36Z",
+        "transactionUrl": "https://solscan.io/tx/4VnwfWSGp7DEiCmZ17kXMfthfFADqaA3vg3mStGxyaRbTiGTeF6Q1VCiUJ8hNfVSgtnEQmQ95U5eRB66QN9G1ViS"
+      }
+    },
+    "highlights": [
+      {
+        "kind": "sellPressure",
+        "priority": 3,
+        "previousShare": 47.34846430403589,
+        "currentShare": 71.62637716552806
+      }
+    ]
+  },
+  {
+    "token": {
+      "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+      "symbol": "Bonk",
+      "name": "Bonk"
+    },
+    "pool": {
+      "address": "5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9",
+      "name": "Bonk / SOL",
+      "dex": "Orca",
+      "url": "https://www.geckoterminal.com/solana/pools/5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9"
+    },
+    "window": {
+      "previousStart": "2026-12-13T22:00:00.000Z",
+      "start": "2026-12-14T06:00:00.000Z",
+      "end": "2026-12-14T14:00:00.000Z"
+    },
+    "observations": null,
+    "replay": true,
+    "market": {
+      "times": [
+        1797228000000,
+        1797231600000,
+        1797235200000,
+        1797238800000,
+        1797242400000,
+        1797246000000,
+        1797249600000,
+        1797253200000,
+        1797256800000
+      ],
+      "prices": [
+        0.000001896744937383068,
+        0.0000019013019184687244,
+        0.0000018934672669511759,
+        0.0000018749241932525372,
+        0.000001882370201231893,
+        0.0000018774978569058715,
+        0.0000018626223831734905,
+        0.0000018727456761909104,
+        0.000001875680597220366
+      ],
+      "hourly": [
+        3055.696831121648,
+        5808.395713560369,
+        3873.508350168773,
+        2860.3692453111908,
+        2053.008967052906,
+        2747.7179869262613,
+        2189.3891610352725,
+        3228.4483553263713
+      ],
+      "previousVolumeUsd": 31874.790464437658,
+      "volumeUsd": 25816.534610502793,
+      "volumeChangePercent": -19.00641781690766,
+      "startPriceUsd": 0.000001896744937383068,
+      "endPriceUsd": 0.000001875680597220366,
+      "priceChangePercent": -1.1105520698931892,
+      "previousHoursCovered": 8,
+      "hoursCovered": 8
+    },
+    "liquidity": {
+      "status": "unsupported",
+      "events": [],
+      "poolsChecked": [],
+      "minimumUsd": 500
+    },
+    "sellPressure": {
+      "status": "available",
+      "minimumUsd": 100,
+      "previous": {
+        "count": 9,
+        "buyUsd": 913.061843918949,
+        "sellUsd": 767.6043554629523
+      },
+      "current": {
+        "count": 8,
+        "buyUsd": 387.9847017377212,
+        "sellUsd": 824.9007562068658
+      },
+      "largestSell": {
+        "amountUsd": 224.25927169233603,
+        "timestamp": "2026-12-14T06:29:33Z",
+        "transactionUrl": "https://solscan.io/tx/2dHYKcjeyhuWBNBK59uDJxYfQHKsijoVBb1mbqsJEHgjNQW1R7Q8EGKoojnhQ3bnTQCbE5pnR5sHXHhegArVWV2u"
+      }
+    },
+    "highlights": []
+  },
+  {
+    "token": {
+      "mint": "2zMMhcVQEXDtdE6vsFS7S7D5oUodfJHE8vd1gnBouauv",
+      "symbol": "PENGU",
+      "name": "Pudgy Penguins"
+    },
+    "pool": {
+      "address": "FAqh648xeeaTqL7du49sztp9nfj5PjRQrfvaMccyd9cz",
+      "name": "PENGU / SOL",
+      "dex": "Orca",
+      "url": "https://www.geckoterminal.com/solana/pools/FAqh648xeeaTqL7du49sztp9nfj5PjRQrfvaMccyd9cz"
+    },
+    "window": {
+      "previousStart": "2026-12-13T22:00:00.000Z",
+      "start": "2026-12-14T06:00:00.000Z",
+      "end": "2026-12-14T14:00:00.000Z"
+    },
+    "observations": null,
+    "replay": true,
+    "market": {
+      "times": [
+        1797228000000,
+        1797231600000,
+        1797235200000,
+        1797238800000,
+        1797242400000,
+        1797246000000,
+        1797249600000,
+        1797253200000,
+        1797256800000
+      ],
+      "prices": [
+        0.0032381845162484458,
+        0.003258088593318577,
+        0.0032370118012268537,
+        0.0032116083203715556,
+        0.003219952583980881,
+        0.0032202715083927327,
+        0.0032006521700336213,
+        0.003201321970654534,
+        0.00321765441425739
+      ],
+      "hourly": [
+        1669.5010322690955,
+        1840.490925337413,
+        2918.7983942031556,
+        2827.6568925025476,
+        1226.259282623219,
+        1985.1415662482527,
+        170.8202503265732,
+        687.794779807837
+      ],
+      "previousVolumeUsd": 7771.814280383859,
+      "volumeUsd": 13326.463123318093,
+      "volumeChangePercent": 71.47171358628867,
+      "startPriceUsd": 0.0032381845162484458,
+      "endPriceUsd": 0.00321765441425739,
+      "priceChangePercent": -0.6340003754585433,
+      "previousHoursCovered": 8,
+      "hoursCovered": 8
+    },
+    "liquidity": {
+      "status": "available",
+      "events": [],
+      "poolsChecked": [
+        {
+          "address": "9qKxzRejsV6Bp2zkefXWCbGvg61c3hHei7ShXJ4FythA",
+          "name": "PENGU / SOL",
+          "dex": "PumpSwap",
+          "url": "https://www.geckoterminal.com/solana/pools/9qKxzRejsV6Bp2zkefXWCbGvg61c3hHei7ShXJ4FythA",
+          "status": "available"
+        }
+      ],
+      "minimumUsd": 500
+    },
+    "sellPressure": {
+      "status": "available",
+      "minimumUsd": 50,
+      "previous": {
+        "count": 67,
+        "buyUsd": 3864.6478155338086,
+        "sellUsd": 3301.803134637509
+      },
+      "current": {
+        "count": 129,
+        "buyUsd": 7068.7553610783925,
+        "sellUsd": 4742.685464842367
+      },
+      "largestSell": {
+        "amountUsd": 700.183011295757,
+        "timestamp": "2026-12-14T08:26:20Z",
+        "transactionUrl": "https://solscan.io/tx/6tR8CghiaZWY3vDYJekq8EZMEAPTLsVzYnZ2tDmSmKwrpb15doFyjSU2Ly3XZh57CqwjcHXHEPZsHi9sriLwqSd"
+      }
+    },
+    "highlights": [
+      {
+        "kind": "volume",
+        "priority": 2
+      }
+    ]
+  },
+  {
+    "token": {
+      "mint": "63LfDmNb3MQ8mw9MtZ2To9bEA2M71kZUUGq5tiJxcqj9",
+      "symbol": "GIGA",
+      "name": "GIGACHAD"
+    },
+    "pool": {
+      "address": "4xxM4cdb6MEsCxM52xvYqkNbzvdeWWsPDZrBcTqVGUar",
+      "name": "GIGA / SOL",
+      "dex": "Raydium",
+      "url": "https://www.geckoterminal.com/solana/pools/4xxM4cdb6MEsCxM52xvYqkNbzvdeWWsPDZrBcTqVGUar"
+    },
+    "window": {
+      "previousStart": "2026-12-13T22:00:00.000Z",
+      "start": "2026-12-14T06:00:00.000Z",
+      "end": "2026-12-14T14:00:00.000Z"
+    },
+    "observations": null,
+    "replay": true,
+    "market": {
+      "times": [
+        1797228000000,
+        1797231600000,
+        1797235200000,
+        1797238800000,
+        1797242400000,
+        1797246000000,
+        1797249600000,
+        1797253200000,
+        1797256800000
+      ],
+      "prices": [
+        0.0012597877564962654,
+        0.0012680922784032431,
+        0.0012455348643465986,
+        0.0012293119051186234,
+        0.0012268689271578304,
+        0.0012088258365355927,
+        0.001198443752616374,
+        0.0012083201625509683,
+        0.0012063558875043217
+      ],
+      "hourly": [
+        1179.6807266121034,
+        4228.465734988704,
+        6296.73376536163,
+        2683.733440857282,
+        5587.052988829358,
+        2155.709390489054,
+        758.2853446604804,
+        5068.4480223386
+      ],
+      "previousVolumeUsd": 130583.3147241078,
+      "volumeUsd": 27958.10941413721,
+      "volumeChangePercent": -78.58983019905246,
+      "startPriceUsd": 0.0012597877564962654,
+      "endPriceUsd": 0.0012063558875043217,
+      "priceChangePercent": -4.241338964949859,
+      "previousHoursCovered": 8,
+      "hoursCovered": 8
+    },
+    "liquidity": {
+      "status": "available",
+      "events": [],
+      "poolsChecked": [
+        {
+          "address": "CpVVFWA3NRbRH7Uc4SvejopXkz9zAYEYHgomWPhXcFQj",
+          "name": "GIGA / TROLL",
+          "dex": "Meteora DAMM V2",
+          "url": "https://www.geckoterminal.com/solana/pools/CpVVFWA3NRbRH7Uc4SvejopXkz9zAYEYHgomWPhXcFQj",
+          "status": "available"
+        },
+        {
+          "address": "5VVyLDY17L4c6Ri178XpdUMoM2ZX6PhLEmqDUaKGZmG8",
+          "name": "IME / GIGA",
+          "dex": "Meteora DAMM V2",
+          "url": "https://www.geckoterminal.com/solana/pools/5VVyLDY17L4c6Ri178XpdUMoM2ZX6PhLEmqDUaKGZmG8",
+          "status": "available"
+        }
+      ],
+      "minimumUsd": 500
+    },
+    "sellPressure": {
+      "status": "available",
+      "minimumUsd": 250,
+      "previous": {
+        "count": 115,
+        "buyUsd": 35593.348201223016,
+        "sellUsd": 53578.65290784392
+      },
+      "current": {
+        "count": 25,
+        "buyUsd": 3865.4115849248674,
+        "sellUsd": 16765.70940898084
+      },
+      "largestSell": {
+        "amountUsd": 3672.403434086896,
+        "timestamp": "2026-12-14T08:42:22Z",
+        "transactionUrl": "https://solscan.io/tx/7aVnhL1UJpAZMGQ2oTkzS1ArSh3Y5fKDiaa1u3affNGNNh9aQeJLtX7JU98eWTkt5ZvoRaBn3P3yM8uhhTjgEKi"
+      }
+    },
+    "highlights": [
+      {
+        "kind": "volume",
+        "priority": 2
+      }
+    ]
+  }
+]

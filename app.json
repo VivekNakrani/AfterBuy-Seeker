@@ -1,0 +1,51 @@
+{
+  "expo": {
+    "android": {
+      "blockedPermissions": [
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ],
+      "package": "com.afterbuy.mobile",
+      "predictiveBackGestureEnabled": false,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/brand/adaptive.png",
+        "backgroundColor": "#142E4B"
+      }
+    },
+    "experiments": {
+      "reactCompiler": true,
+      "typedRoutes": true
+    },
+    "ios": {},
+    "name": "Afterbuy",
+    "orientation": "portrait",
+    "plugins": [
+      [
+        "expo-dev-client",
+        {
+          "showMenuAtLaunch": false,
+          "skipOnboarding": true
+        }
+      ],
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/brand/adaptive.png",
+          "imageWidth": 144,
+          "backgroundColor": "#142E4B"
+        }
+      ],
+      "expo-status-bar",
+      "expo-font",
+      "./plugins/with-seeker"
+    ],
+    "scheme": "afterbuy",
+    "slug": "afterbuy",
+    "userInterfaceStyle": "automatic",
+    "web": {
+      "output": "static"
+    },
+    "icon": "./assets/brand/icon.png",
+    "version": "1.0.0"
+  }
+}
