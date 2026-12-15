@@ -15,7 +15,7 @@ Connect one device with a data-capable USB cable. Unlock it and approve debuggin
 
 ## Standalone demo
 
-This builds a separate ARM64 test package, `com.afterbuy.mobile.demo`, alongside the regular app. The JS bundle and replay are embedded. Metro is unnecessary after installation.
+This builds a separate ARM64 test package, `com.afterbuy.mobile.demo`, alongside the regular app. The JS bundle is embedded. Metro is unnecessary after installation.
 
 ```sh
 export EXPO_PUBLIC_AFTERBUY_API_URL=http://127.0.0.1:8787
@@ -31,9 +31,9 @@ Start the [local backend](API.md) from the repository root for live data. The de
 
 ## Device checklist
 
-- Check the navy AB icon, cold launch and sample briefing in airplane mode. Inspect PENGU volume and $WIF swaps. Confirm the archive is labeled and range editing is absent.
+- Check the navy AB icon, cold launch, live wallet and watchlist briefings. Confirm unavailable tokens are omitted.
 - Restore connectivity. Select three tokens in guest mode, pull to refresh and inspect a custom date window. Confirm the watchlist survives a restart.
-- Check dark mode, Android Back, chart taps and external links. Disconnect the backend and verify the retry state. Restore the backend and retry.
+- Check dark mode, Android Back, chart taps and external links. Disconnect the backend and verify unavailable tokens are omitted. Restore the backend and refresh.
 - Optionally connect a test wallet, check the profile and disconnect. Avoid recording real balances or addresses.
 
 ## Troubleshooting
