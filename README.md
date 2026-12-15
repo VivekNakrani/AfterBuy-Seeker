@@ -4,20 +4,13 @@
 
 **What changed in your tokens while you were away?** Afterbuy compares the last eight complete hours with the eight before them. Follow a few Solana tokens or connect a wallet, then open a briefing to see which pools changed and when.
 
-In the December 14 replay, PENGU fell **0.63%** in its tracked pool while trading volume climbed **71.47%**. The price chart alone misses that change.
-
 ### Price blind spots
 
-Afterbuy automatically finds tokens whose pool price moved 3% or less while substantial volume, selling, liquidity or holder changes were observed. One tap opens the relevant evidence tab. The native Android share sheet creates a timestamped evidence receipt with the exact comparison and pool or transaction link. The replay highlights three genuine examples, including PENGU and $WIF.
+Afterbuy automatically finds tokens whose pool price moved 3% or less while substantial volume, selling, liquidity or holder changes were observed. One tap opens the relevant evidence tab. The native Android share sheet creates a timestamped evidence receipt with the exact comparison and pool or transaction link.
 
-## Try it without a wallet
+## Get started
 
-1. Open Afterbuy on Android and choose **Explore a sample briefing** on the welcome screen or below the watchlist.
-2. Expand **Price blind spots**. Select **PENGU** to go straight to its volume chart, then tap a bar for the recorded interval.
-3. Open the **$WIF** blind spot. Sells rose from about 21% to 66% of qualifying dollar volume. Follow the largest sell to Solscan to inspect the transaction.
-4. Share a timestamped evidence receipt using the Android share sheet. Return to the welcome screen for live mode. Connect a Mobile Wallet Adapter wallet or skip it and choose at least three tokens.
-
-The sample contains six archived CoinGecko reports for December 14, 2026, 06:00–14:00 UTC. It works offline after installation. Explorer links require internet. The archive has no holder snapshots. Live data uses the [Railway API](https://afterbuy-seeker-production.up.railway.app/health) by default. Local development can override the URL.
+Connect a Solana wallet or skip and choose at least three tokens. Open the live briefing and inspect any available Price blind spots. Unsupported tokens are omitted automatically. Live data uses the [Railway API](https://afterbuy-seeker-production.up.railway.app/health).
 
 ## What you can inspect
 
@@ -41,7 +34,7 @@ npm ci
 cp backend/.env.example backend/.env
 ```
 
-For live mode, put your CoinGecko API key in the local backend environment file. Keep the key on the server. You can skip the backend and use the sample for an offline review.
+For live mode, put your CoinGecko API key in the local backend environment file. Keep the key on the server.
 
 ```sh
 # Terminal 1, for live mode
@@ -80,7 +73,7 @@ The native Expo/React Native client uses the Solana Mobile Wallet Adapter throug
 - [Backend configuration, HTTP API, caching and deployment](docs/API.md)
 - [Deploy a standalone HTTPS backend on Railway](docs/RAILWAY.md)
 - [Architecture, signal rules, privacy and limitations](docs/DESIGN.md)
-- [Six archived reports](src/features/briefing/replay.json) and [AB logo](assets/brand/afterbuy.svg)
+- [AB logo](assets/brand/afterbuy.svg)
 
 The app uses React Native, Expo, TypeScript, Solana Mobile Wallet Adapter, Solana Kit, TanStack Query and MMKV. The server uses Node.js and CoinGecko onchain data. External evidence opens on GeckoTerminal and Solscan.
 
