@@ -13,7 +13,7 @@ In the December 14 replay, PENGU fell **0.63%** in its tracked pool while tradin
 3. Open **$WIF → Swaps**. Sells rose from about 21% to 66% of qualifying dollar volume. Follow the largest sell to Solscan to inspect the transaction.
 4. Return to the welcome screen for live mode. Connect a Mobile Wallet Adapter wallet or skip it and choose at least three tokens.
 
-The sample contains six archived CoinGecko reports for December 14, 2026, 06:00–14:00 UTC. It works offline after installation. Explorer links require internet. The archive has no holder snapshots. Live data requires a running backend.
+The sample contains six archived CoinGecko reports for December 14, 2026, 06:00–14:00 UTC. It works offline after installation. Explorer links require internet. The archive has no holder snapshots. Live data uses the [Railway API](https://afterbuy-seeker-production.up.railway.app/health) by default. Local development can override the URL.
 
 ## What you can inspect
 
@@ -48,7 +48,7 @@ node --env-file=backend/.env backend/server.mjs
 # Terminal 2, from the project root
 adb devices
 adb reverse tcp:8787 tcp:8787
-npm run android
+EXPO_PUBLIC_AFTERBUY_API_URL=http://127.0.0.1:8787 npm run android
 ```
 
 ## Verification

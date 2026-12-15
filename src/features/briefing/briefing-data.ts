@@ -146,7 +146,10 @@ export function saveWatchlist(watchlist: string[]) {
   storage.set(watchlistKey, JSON.stringify(watchlist))
 }
 
-const base = (process.env.EXPO_PUBLIC_AFTERBUY_API_URL || 'http://127.0.0.1:8787').replace(/\/$/, '')
+const base = (process.env.EXPO_PUBLIC_AFTERBUY_API_URL || 'https://afterbuy-seeker-production.up.railway.app').replace(
+  /\/$/,
+  '',
+)
 
 async function requestBriefing(mint: string, signal: AbortSignal, range?: Range): Promise<Briefing> {
   const params = new URLSearchParams({ mint })

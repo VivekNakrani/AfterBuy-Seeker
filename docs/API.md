@@ -11,7 +11,7 @@ node --env-file=backend/.env backend/server.mjs
 | COINGECKO_API_KEY | Server | Required for live requests. Never embed it in an APK. |
 | COINGECKO_PLAN | Server | Use demo for a Demo key. The analyst example uses the Pro host. Coverage depends on the plan. |
 | HOST, PORT | Server | Defaults to 127.0.0.1 and 8787. |
-| EXPO_PUBLIC_AFTERBUY_API_URL | App build | Public API origin. Defaults to the forwarded loopback address. |
+| EXPO_PUBLIC_AFTERBUY_API_URL | App build | Public API origin. Defaults to the hosted Railway HTTPS address. Override with http://127.0.0.1:8787 for USB development. |
 | EXPO_PUBLIC_AFTERBUY_REPLAY_END | App build | Optional past ISO timestamp for dated API requests. Unset for live mode. |
 
 ## GET endpoints

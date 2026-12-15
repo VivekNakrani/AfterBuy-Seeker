@@ -1,15 +1,14 @@
 {
   "expo": {
     "android": {
-      "blockedPermissions": [
-        "android.permission.SYSTEM_ALERT_WINDOW"
-      ],
+      "blockedPermissions": ["android.permission.SYSTEM_ALERT_WINDOW"],
       "package": "com.afterbuy.mobile",
       "predictiveBackGestureEnabled": false,
       "adaptiveIcon": {
         "foregroundImage": "./assets/brand/adaptive.png",
         "backgroundColor": "#142E4B"
-      }
+      },
+      "versionCode": 2
     },
     "experiments": {
       "reactCompiler": true,
@@ -46,6 +45,6 @@
       "output": "static"
     },
     "icon": "./assets/brand/icon.png",
-    "version": "1.0.0"
+    "version": "1.0.1"
   }
 }
