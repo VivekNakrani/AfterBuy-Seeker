@@ -10,7 +10,7 @@
         "foregroundImage": "./assets/brand/adaptive.png",
         "backgroundColor": "#142E4B"
       },
-      "versionCode": 3
+      "versionCode": 4
     },
     "experiments": {
       "reactCompiler": true,
@@ -47,6 +47,6 @@
       "output": "static"
     },
     "icon": "./assets/brand/icon.png",
-    "version": "1.1.0"
+    "version": "1.1.1"
   }
 }
