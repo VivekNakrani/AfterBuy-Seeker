@@ -66,6 +66,7 @@ The backend suite uses fixtures. The screen checks simulate native components in
 
 - [Build an APK, connect Seeker and troubleshoot](docs/ANDROID.md)
 - [Backend configuration, HTTP API, caching and deployment](docs/API.md)
+- [Deploy a standalone HTTPS backend on Railway](docs/RAILWAY.md)
 - [Architecture, signal rules, privacy and limitations](docs/DESIGN.md)
 - [Six archived reports](src/features/briefing/replay.json) and [AB logo](assets/brand/afterbuy.svg)
 
