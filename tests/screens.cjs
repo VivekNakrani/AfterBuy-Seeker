@@ -23,6 +23,7 @@ let mode = 'light',
   address,
   section = 'Market',
   copied,
+  shared,
   external,
   initialRange
 const rn = {
@@ -47,6 +48,11 @@ const rn = {
         copied = v
       },
     }),
+  },
+  Share: {
+    share: async ({ message }) => {
+      shared = message
+    },
   },
   Linking: {
     openURL: async (url) => {
@@ -87,16 +93,19 @@ for (const name of [
   'range',
   'wallet-card',
   'market-chart',
+  'blind-spots',
   'details',
   'briefing-screen',
 ]) {
   let source = fs.readFileSync(
-    'src/features/briefing/' + name + (['theme', 'briefing-data', 'format'].includes(name) ? '.ts' : '.tsx'),
+    'src/features/briefing/' +
+      name +
+      (['theme', 'briefing-data', 'format', 'blind-spots'].includes(name) ? '.ts' : '.tsx'),
     'utf8',
   )
   source = source
     .replace("storage.getBoolean('morning-ready') ? 'Home' : 'welcome'", 'getPage()')
-    .replace("useState<Section>('Market')", 'useState<Section>(getSection())')
+    .replace('useState<Section>(initialSection)', 'useState<Section>(getSection())')
   const js = ts.transpileModule(source, {
     compilerOptions: {
       esModuleInterop: true,
@@ -124,6 +133,8 @@ data = {
     prices: [1, 3, 2, 4, null, 9, 10, 5, 8],
     hourly: [1, 2, 1, 1, 1, 1, 1, 1],
     priceChangePercent: 0.35,
+    hoursCovered: 8,
+    previousHoursCovered: 8,
     startPriceUsd: 1,
     endPriceUsd: 1.0035,
     volumeChangePercent: 40,
@@ -151,8 +162,17 @@ for (mode of ['light', 'dark']) {
     if (page === 'replay') {
       for (const b of archive) assert.ok(screen.includes(b.token.symbol))
       assert.ok(screen.includes('CoinGecko'))
+      assert.ok(screen.includes('Price blind spots'))
+      assert.ok(screen.includes('See all 3 blind spots'))
+      buttons.get('Share evidence for $WIF')()
+      assert.match(shared, /45.0 pp/)
+      assert.match(shared, /Historical replay/)
+      assert.match(shared, /CoinGecko/)
     }
-    if (page === 'Home') assert.ok(screen.includes('Dismiss'))
+    if (page === 'Home') {
+      assert.ok(screen.includes('Dismiss'))
+      assert.ok(screen.includes('Price blind spots'))
+    }
   }
   for (section of ['Market', 'Liquidity', 'Swaps', 'Holders']) {
     const screen = render(React.createElement(libs['./details'].Details, { data }))
@@ -161,7 +181,7 @@ for (mode of ['light', 'dark']) {
       assert.ok(preview.includes('Historical replay') && !preview.includes('Custom'))
       assert.ok(!/NaN|undefined|Infinity/.test(preview))
     }
-    assert.ok(screen.includes('Custom') && !screen.includes('CoinGecko'))
+    assert.ok(screen.includes('Custom') && screen.includes('CoinGecko'))
     if (section === 'Market') assert.ok(screen.includes('Opening price'))
   }
   buttons.get('Copy mint address')()
@@ -176,6 +196,16 @@ for (mode of ['light', 'dark']) {
     ).includes('Apply range'),
   )
 }
+const { blindSpots, evidenceReceipt } = libs['./blind-spots']
+const pengu = archive.find((b) => b.token.symbol === 'PENGU')
+const wif = archive.find((b) => b.token.symbol === '$WIF')
+assert.equal(blindSpots(pengu)[0].comparison, '+71.47%')
+assert.equal(blindSpots(wif)[0].section, 'Swaps')
+assert.match(evidenceReceipt(blindSpots(pengu)[0]), /2026-12-14T06:00:00.000Z/)
+assert.equal(blindSpots({ ...pengu, market: { ...pengu.market, hoursCovered: 7 } }).length, 0)
+assert.equal(blindSpots({ ...pengu, market: { ...pengu.market, priceChangePercent: 8 } }).length, 0)
+assert.equal(blindSpots({ ...pengu, market: { ...pengu.market, previousHoursCovered: 7 } }).length, 0)
+assert.equal(blindSpots({ ...wif, sellPressure: { ...wif.sellPressure, status: 'partial' } }).length, 0)
 const time = libs['./range']
 process.env.TZ = 'Asia/Kolkata'
 assert.equal(time.clock('2026-01-02T00:00:00Z'), '05:30')

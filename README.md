@@ -6,12 +6,16 @@
 
 In the December 14 replay, PENGU fell **0.63%** in its tracked pool while trading volume climbed **71.47%**. The price chart alone misses that change.
 
+### Price blind spots
+
+Afterbuy automatically finds tokens whose pool price moved 3% or less while substantial volume, selling, liquidity or holder changes were observed. One tap opens the relevant evidence tab. The native Android share sheet creates a timestamped evidence receipt with the exact comparison and pool or transaction link. The replay highlights three genuine examples, including PENGU and $WIF.
+
 ## Try it without a wallet
 
 1. Open Afterbuy on Android and choose **Explore a sample briefing** on the welcome screen or below the watchlist.
-2. Open **PENGU**. Switch from Price to Volume and tap the chart to inspect individual observations.
-3. Open **$WIF → Swaps**. Sells rose from about 21% to 66% of qualifying dollar volume. Follow the largest sell to Solscan to inspect the transaction.
-4. Return to the welcome screen for live mode. Connect a Mobile Wallet Adapter wallet or skip it and choose at least three tokens.
+2. Expand **Price blind spots**. Select **PENGU** to go straight to its volume chart, then tap a bar for the recorded interval.
+3. Open the **$WIF** blind spot. Sells rose from about 21% to 66% of qualifying dollar volume. Follow the largest sell to Solscan to inspect the transaction.
+4. Share a timestamped evidence receipt using the Android share sheet. Return to the welcome screen for live mode. Connect a Mobile Wallet Adapter wallet or skip it and choose at least three tokens.
 
 The sample contains six archived CoinGecko reports for December 14, 2026, 06:00–14:00 UTC. It works offline after installation. Explorer links require internet. The archive has no holder snapshots. Live data uses the [Railway API](https://afterbuy-seeker-production.up.railway.app/health) by default. Local development can override the URL.
 
@@ -61,6 +65,14 @@ npx eslint src
 ```
 
 The backend suite uses fixtures. The screen checks simulate native components in light and dark mode. Complete the [device checklist](docs/ANDROID.md#device-checklist) before recording or distributing a build.
+
+## How CoinGecko is used
+
+CoinGecko onchain pool discovery, OHLCV, trade ranges, supported liquidity events and top-holder data power the evidence comparisons. CoinGecko attribution is displayed in the watchlist, search and evidence screens, and shared receipts. See the [API guide](docs/API.md).
+
+## How Solana Mobile is used
+
+The native Expo/React Native client uses the Solana Mobile Wallet Adapter through the wallet UI kit to connect to a wallet on an Android device. It retrieves SOL and SPL/Token-2022 balances using Solana Kit RPC on mainnet, then requests briefings for the associated mints. The app does not request seed phrases or execute transactions. The native share sheet, device-local storage and Android navigation are integrated into the mobile workflow.
 
 ## Project guide
 

@@ -7,9 +7,9 @@ import type { Briefing } from './briefing-data'
 import { clock, day, stamp } from './range'
 import { money, pct } from './format'
 
-export function MarketChart({ data }: { data: Briefing }) {
+export function MarketChart({ data, initialVolume = false }: { data: Briefing; initialVolume?: boolean }) {
   const c = useColors()
-  const [volume, setVolume] = useState(false)
+  const [volume, setVolume] = useState(initialVolume)
   const [picked, setPicked] = useState<number | null>(null)
   const [width, setWidth] = useState(300)
   const { market: m } = data

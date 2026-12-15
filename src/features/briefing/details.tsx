@@ -8,6 +8,7 @@ import { dark, light, useColors, type Palette, fonts } from './theme'
 import { stamp, clock, Calendar, zone } from './range'
 import { Copy } from './copy'
 import { MarketChart } from './market-chart'
+import type { EvidenceSection } from './blind-spots'
 import { money, pct, short, compact } from './format'
 export const symbol = (b: Briefing) => b.token.symbol || short(b.token.mint)
 const sections = ['Market', 'Swaps', 'Liquidity', 'Holders'] as const
@@ -127,11 +128,19 @@ function Split({ name, buy, sell }: { name: string; buy: number; sell: number })
     </View>
   )
 }
-function Evidence({ data, section }: { data: Briefing; section: Section }) {
+function Evidence({
+  data,
+  section,
+  initialVolume = false,
+}: {
+  data: Briefing
+  section: Section
+  initialVolume?: boolean
+}) {
   const s = useStyles()
 
   const { sellPressure: flow, observations: obs, liquidity, pool } = data
-  if (section === 'Market') return <MarketChart data={data} />
+  if (section === 'Market') return <MarketChart data={data} initialVolume={initialVolume} />
   if (section === 'Swaps') {
     if (!flow?.current || !flow.previous)
       return (
@@ -217,10 +226,22 @@ const presets = [
   { label: '1D', hours: 24 },
   { label: '7D', hours: 168 },
 ]
-export function Details({ data, close, archived = false }: { data: Briefing; close: () => void; archived?: boolean }) {
+export function Details({
+  data,
+  close,
+  archived = false,
+  initialSection = 'Market',
+  initialVolume = false,
+}: {
+  data: Briefing
+  close: () => void
+  archived?: boolean
+  initialSection?: EvidenceSection
+  initialVolume?: boolean
+}) {
   const c = useColors()
   const s = useStyles()
-  const [section, setSection] = useState<Section>('Market')
+  const [section, setSection] = useState<Section>(initialSection)
   const [custom, setCustom] = useState<Range | null>(null)
   const [editing, setEditing] = useState(false)
   const [hours, setHours] = useState<number | null>(8)
@@ -337,7 +358,7 @@ export function Details({ data, close, archived = false }: { data: Briefing; clo
           >
             {report ? (
               <Rise>
-                <Evidence data={report} section={section} />
+                <Evidence data={report} section={section} initialVolume={initialVolume} />
               </Rise>
             ) : query.isError ? (
               <Pressable accessibilityRole="button" style={s.box} onPress={() => void query.refetch()}>
@@ -347,6 +368,9 @@ export function Details({ data, close, archived = false }: { data: Briefing; clo
             ) : (
               <Loading />
             )}
+            <View style={{ alignItems: 'center', paddingVertical: 12 }}>
+              <Link url="https://www.coingecko.com/en/api">Market data by CoinGecko</Link>
+            </View>
           </ScrollView>
         </View>
         {editing && (

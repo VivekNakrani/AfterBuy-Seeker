@@ -12,6 +12,8 @@ import {
   Pressable,
   RefreshControl,
   ScrollView,
+  Share,
+  Linking,
   StyleSheet,
   Text,
   TextInput,
@@ -31,6 +33,7 @@ import {
   type Token,
 } from './briefing-data'
 import { Details, stories, symbol } from './details'
+import { blindSpots, evidenceReceipt, type EvidenceSection } from './blind-spots'
 import { compact, money, short, pct } from './format'
 import { clock, day, zone } from './range'
 import { Coin, Fade, Loading, Mark, Rise, Spark, Sunshine, TapIcon, Sky } from './morning'
@@ -213,6 +216,7 @@ function Finder({
             )}
           </>
         )}
+        <Attribution />
       </ScrollView>
       {picking && (
         <View style={{ paddingVertical: 12 }}>
@@ -227,7 +231,126 @@ function Finder({
   )
 }
 
-type Open = (data: Briefing) => void
+type Open = (data: Briefing, section?: EvidenceSection, volume?: boolean) => void
+function Attribution() {
+  const c = useColors()
+  return (
+    <Pressable
+      accessibilityRole="link"
+      accessibilityLabel="Market data by CoinGecko"
+      onPress={() => void Linking.openURL('https://www.coingecko.com/en/api').catch(() => {})}
+    >
+      <Text
+        style={{ color: c.muted, fontFamily: fonts.medium, fontSize: 12, textAlign: 'center', paddingVertical: 12 }}
+      >
+        Market data by CoinGecko ↗
+      </Text>
+    </Pressable>
+  )
+}
+function BlindSpotRadar({ tokens, open }: { tokens: Briefing[]; open: Open }) {
+  const [expanded, setExpanded] = useState(false)
+  const spots = tokens.flatMap((data) => blindSpots(data).slice(0, 1)).sort((a, b) => b.score - a.score)
+  if (!spots.length) return null
+  return (
+    <View style={{ backgroundColor: navy, borderRadius: 24, padding: 16, gap: 12, marginTop: 16, marginBottom: 14 }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 9 }}>
+        <Ionicons name="scan-outline" color={apricot} size={22} />
+        <Text style={{ color: '#FFF8E7', fontFamily: fonts.bold, fontSize: 20, flex: 1 }}>Price blind spots</Text>
+        <View style={{ backgroundColor: apricot, borderRadius: 12, paddingHorizontal: 9, paddingVertical: 4 }}>
+          <Text style={{ fontFamily: fonts.bold, fontSize: 13, color: navy }}>{spots.length} found</Text>
+        </View>
+      </View>
+      <Text style={{ fontSize: 13, lineHeight: 19, fontFamily: fonts.regular, color: '#D6E4F3' }}>
+        Price moved 3% or less. Look at what changed underneath.
+      </Text>
+      {(expanded ? spots : spots.slice(0, 1)).map((spot) => (
+        <View
+          key={spot.data.token.mint}
+          style={{ padding: 13, borderRadius: 18, backgroundColor: '#FFFFFF12', gap: 9 }}
+        >
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={'Inspect price blind spot for ' + symbol(spot.data)}
+            onPress={() => open(spot.data, spot.section, spot.section === 'Market')}
+          >
+            <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+              <Text style={{ color: 'white', fontFamily: fonts.bold, fontSize: 15 }}>{symbol(spot.data)}</Text>
+              <Text style={{ color: '#D6E4F3', fontFamily: fonts.medium, fontSize: 12 }}>{spot.data.pool.dex}</Text>
+            </View>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 16, marginTop: 10, marginBottom: 8 }}>
+              <View style={{ flex: 1 }}>
+                <Text style={{ fontSize: 12, color: '#D6E4F3', fontFamily: fonts.medium }}>Price</Text>
+                <Text
+                  style={{ fontSize: 24, color: '#F7FAFF', fontFamily: fonts.bold }}
+                  adjustsFontSizeToFit
+                  numberOfLines={1}
+                >
+                  {pct(spot.data.market.priceChangePercent)}
+                </Text>
+              </View>
+              <View style={{ width: 1, height: 35, backgroundColor: '#FFFFFF26' }} />
+              <View style={{ flex: 1.55 }}>
+                <Text style={{ fontSize: 12, color: '#D6E4F3', fontFamily: fonts.medium }}>{spot.metric}</Text>
+                <Text
+                  style={{ fontSize: 24, color: apricot, fontFamily: fonts.bold }}
+                  adjustsFontSizeToFit
+                  numberOfLines={1}
+                >
+                  {spot.comparison}
+                </Text>
+              </View>
+            </View>
+            <Text style={{ fontSize: 12, lineHeight: 18, color: '#D6E4F3', fontFamily: fonts.regular }}>
+              {spot.evidence}
+            </Text>
+            <Text style={{ fontSize: 11, color: '#D6E4F3', fontFamily: fonts.regular, marginTop: 4 }}>
+              {day(spot.data.window.end)} · {clock(spot.data.window.start)} – {clock(spot.data.window.end)}
+            </Text>
+          </Pressable>
+          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={'Open evidence for ' + symbol(spot.data)}
+              onPress={() => open(spot.data, spot.section, spot.section === 'Market')}
+              style={{ paddingVertical: 7 }}
+            >
+              <Text style={{ color: apricot, fontFamily: fonts.bold, fontSize: 13 }}>Inspect evidence →</Text>
+            </Pressable>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={'Share evidence for ' + symbol(spot.data)}
+              onPress={() =>
+                void Share.share({ message: evidenceReceipt(spot) }).catch(() =>
+                  Alert.alert('Unable to share evidence'),
+                )
+              }
+              style={{ padding: 7 }}
+            >
+              <Ionicons name="share-social-outline" size={19} color="#D6E4F3" />
+            </Pressable>
+          </View>
+        </View>
+      ))}
+      {spots.length > 1 && (
+        <Pressable
+          accessibilityRole="button"
+          accessibilityState={{ expanded }}
+          style={{ padding: 9, flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 6 }}
+          onPress={() => setExpanded(!expanded)}
+        >
+          <Text style={{ fontSize: 14, color: apricot, fontFamily: fonts.bold }}>
+            {expanded ? 'Show top blind spot' : 'See all ' + spots.length + ' blind spots'}
+          </Text>
+          <Ionicons color={apricot} name={expanded ? 'chevron-up' : 'chevron-down'} size={15} />
+        </Pressable>
+      )}
+      <Text style={{ fontSize: 11, color: '#D6E4F3', fontFamily: fonts.regular }}>
+        Market data by CoinGecko · observed changes
+      </Text>
+    </View>
+  )
+}
 function Digest({ tokens, open }: { tokens: Briefing[]; open: Open }) {
   const [direction, setDirection] = useState(0)
   const c = useColors()
@@ -253,6 +376,7 @@ function Digest({ tokens, open }: { tokens: Briefing[]; open: Open }) {
           {tokens.length} {tokens.length === 1 ? 'token' : 'tokens'}
         </Text>
       </View>
+      <BlindSpotRadar tokens={tokens} open={open} />
       <View style={[s.row, { marginVertical: 14 }]}>
         {[1, -1].map((sign) => {
           const count = filter(sign).length
@@ -341,6 +465,7 @@ function Digest({ tokens, open }: { tokens: Briefing[]; open: Open }) {
           )
         })}
       </Fade>
+      <Attribution />
     </>
   )
 }
@@ -366,7 +491,7 @@ export function BriefingScreen() {
   const [watch, setWatch] = useState(readWatchlist)
   const [extra, setExtra] = useState(rememberedTokens)
   const [screen, setScreen] = useState<Screen>(() => (storage.getBoolean('morning-ready') ? 'Home' : 'welcome'))
-  const [detail, setDetail] = useState<Briefing | null>(null)
+  const [detail, setDetail] = useState<{ data: Briefing; section: EvidenceSection; volume: boolean } | null>(null)
   const [dismissed, setDismissed] = useState<string[]>([])
   const [walletHidden, hideWalletError] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -487,7 +612,7 @@ export function BriefingScreen() {
       setBusy(false)
     }
   }
-  const open: Open = (data) => setDetail(data)
+  const open: Open = (data, section = 'Market', volume = false) => setDetail({ data, section, volume })
   const profile = screen === 'Profile'
   const main = screen === 'Home' || screen === 'Search'
   if (screen === 'welcome') return <Welcome next={() => go('connect')} preview={() => go('replay')} />
@@ -506,7 +631,15 @@ export function BriefingScreen() {
           </Text>
           <Digest tokens={archive} open={open} />
         </ScrollView>
-        {detail && <Details data={detail} archived close={() => setDetail(null)} />}
+        {detail && (
+          <Details
+            data={detail.data}
+            initialSection={detail.section}
+            initialVolume={detail.volume}
+            archived
+            close={() => setDetail(null)}
+          />
+        )}
       </SafeAreaView>
     )
   const walletPrompt = (
@@ -614,6 +747,7 @@ export function BriefingScreen() {
                 {walletError}
                 {wallet.isFetching && <ActivityIndicator color={c.accent} />}
                 <Text style={s.heading}>Holdings</Text>
+                <Attribution />
                 {balances?.size === 0 && <Text style={s.body}>No positive balances found.</Text>}
                 {Array.from(balances ?? []).map(([mint, amount]) => {
                   const data = reports.get(mint)
@@ -745,7 +879,14 @@ export function BriefingScreen() {
           })}
         </View>
       )}
-      {detail && <Details data={detail} close={() => setDetail(null)} />}
+      {detail && (
+        <Details
+          data={detail.data}
+          initialSection={detail.section}
+          initialVolume={detail.volume}
+          close={() => setDetail(null)}
+        />
+      )}
     </View>
   )
 }

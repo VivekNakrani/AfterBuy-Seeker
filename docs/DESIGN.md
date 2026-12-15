@@ -28,3 +28,7 @@ The backend receives queried mints and time ranges. Those queries may reveal int
 - [Snapshot comparison](../backend/observations.mjs) and [cache](../backend/cache.mjs)
 - [Watchlist and onboarding](../src/features/briefing/briefing-screen.tsx) and [evidence tabs](../src/features/briefing/details.tsx)
 - [Backend tests](../backend/server.test.mjs) and [simulated screen checks](../tests/screens.cjs)
+
+## Price blind spots
+
+The briefing compares a quiet pool price (absolute change no more than 3%) with substantial underlying events. Full current-period price coverage is required. Volume also needs full previous-period coverage. Swap signals require available trade coverage, liquidity removals must match the priced pool, and holder changes require two timestamps within the window and at least a 5% balance change. Show the strongest qualifying signal per mint, with other evidence available in token details. Shared receipts include the exact window and links. Sorting is display priority, not a financial risk rating.
